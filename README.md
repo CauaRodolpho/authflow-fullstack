@@ -1,15 +1,16 @@
-# AuthFlow — Autenticação e Gestão de Usuários
+# AuthFlow
 
-![Status](https://img.shields.io/badge/status-concluído-22c55e)
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-Express-339933?logo=node.js&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-Prisma-47A248?logo=mongodb&logoColor=white)
-![License](https://img.shields.io/badge/license-ISC-blue)
+Aplicação Full Stack de autenticação e gestão de usuários fictícios, com React, TypeScript, Express, Prisma e MongoDB.
 
-Aplicação Full Stack para autenticação e gerenciamento de usuários fictícios. O projeto combina uma interface cyber inspirada em ambientes virtuais com uma API REST protegida, persistência de dados e um painel CRUD completo.
+**Estado:** demonstração educacional publicada.
 
-> Projeto educacional desenvolvido para estudo e portfólio. Todos os dados utilizados na demonstração devem ser fictícios.
+[**Demonstração**](https://authflow-web-pink.vercel.app/) · [Portfólio](https://portifolio-caua-rodolpho-hazel.vercel.app/)
+
+![Apresentação de AuthFlow em dispositivos](https://raw.githubusercontent.com/CauaRodolpho/Portifolio-Caua-Rodolpho/main/public/projects/4k/authflow-devices.webp)
+
+## O projeto
+
+Explora o fluxo entre conta de acesso, sessão e painel CRUD. A demonstração deve utilizar somente dados fictícios. As proteções implementadas são fundamentos educacionais, sem certificação de segurança ou prontidão para produção.
 
 ## Demonstração
 
@@ -58,7 +59,7 @@ Depois do acesso, o usuário encontra um painel para cadastrar, pesquisar, edita
 - Suporte a `prefers-reduced-motion`
 - Ícones com Lucide React
 
-## Tecnologias
+## Tecnologias e decisões
 
 ### Front-end
 
@@ -98,66 +99,7 @@ O navegador nunca acessa o banco diretamente:
 Front-end → API Express → Prisma → MongoDB
 ```
 
-## Estrutura do projeto
-
-```text
-authflow-fullstack/
-├── Backend/
-│   ├── prisma/
-│   │   └── schema.prisma
-│   ├── src/
-│   │   ├── lib/
-│   │   ├── middlewares/
-│   │   ├── routes/
-│   │   ├── schemas/
-│   │   ├── app.js
-│   │   └── server.js
-│   ├── .env.example
-│   └── package.json
-├── Front-end/
-│   ├── public/
-│   ├── src/
-│   │   ├── components/
-│   │   │   └── ui/
-│   │   ├── lib/
-│   │   ├── service/
-│   │   ├── App.tsx
-│   │   ├── index.css
-│   │   └── main.tsx
-│   ├── .env.example
-│   └── package.json
-├── .gitignore
-├── package.json
-└── README.md
-```
-
-## Modelos do banco
-
-O projeto separa contas de acesso dos usuários administrados pelo CRUD.
-
-### `Account`
-
-Armazena as contas autorizadas a entrar no sistema:
-
-- Nome
-- E-mail
-- Hash da senha
-- Data de criação
-- Data de atualização
-
-### `User`
-
-Armazena os usuários fictícios cadastrados no painel:
-
-- Nome
-- E-mail
-- Idade
-- Data de criação
-- Data de atualização
-
-O acesso demonstrativo gera uma sessão temporária e não cria um registro em `Account`.
-
-## Como executar
+## Executar localmente
 
 ### Requisitos
 
@@ -236,7 +178,7 @@ Endereços locais:
 - API: `http://localhost:3000`
 - Verificação da API: `http://localhost:3000/health`
 
-## Comandos disponíveis
+## Comandos
 
 | Comando | Função |
 | --- | --- |
@@ -248,6 +190,65 @@ Endereços locais:
 | `npm run prisma:generate` | Gera o Prisma Client |
 | `npm run prisma:push` | Sincroniza o schema com o banco |
 | `npm run prisma:studio` | Abre o Prisma Studio |
+
+## Organização do código
+
+```text
+authflow-fullstack/
+├── Backend/
+│   ├── prisma/
+│   │   └── schema.prisma
+│   ├── src/
+│   │   ├── lib/
+│   │   ├── middlewares/
+│   │   ├── routes/
+│   │   ├── schemas/
+│   │   ├── app.js
+│   │   └── server.js
+│   ├── .env.example
+│   └── package.json
+├── Front-end/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   │   └── ui/
+│   │   ├── lib/
+│   │   ├── service/
+│   │   ├── App.tsx
+│   │   ├── index.css
+│   │   └── main.tsx
+│   ├── .env.example
+│   └── package.json
+├── .gitignore
+├── package.json
+└── README.md
+```
+
+## Modelos do banco
+
+O projeto separa contas de acesso dos usuários administrados pelo CRUD.
+
+### `Account`
+
+Armazena as contas autorizadas a entrar no sistema:
+
+- Nome
+- E-mail
+- Hash da senha
+- Data de criação
+- Data de atualização
+
+### `User`
+
+Armazena os usuários fictícios cadastrados no painel:
+
+- Nome
+- E-mail
+- Idade
+- Data de criação
+- Data de atualização
+
+O acesso demonstrativo gera uma sessão temporária e não cria um registro em `Account`.
 
 ## Endpoints
 
@@ -277,7 +278,11 @@ As rotas abaixo exigem um token JWT:
 | --- | --- | --- |
 | `GET` | `/health` | Verifica o funcionamento da API |
 
-## Segurança
+## Validação e limites
+
+Os scripts disponíveis incluem build e lint do front-end. Não há comando de testes automatizados na raiz consultada. Nesta revisão de documentação os aplicativos não foram executados: os comandos foram conferidos nos manifests, sem alegação de novos testes de interface.
+
+## Segurança e limitações
 
 - Senhas armazenadas somente como hash bcrypt
 - Tokens JWT assinados no back-end
@@ -291,54 +296,11 @@ As rotas abaixo exigem um token JWT:
 
 Este projeto apresenta fundamentos de segurança para fins educacionais. Antes de utilizá-lo em produção, seriam necessárias medidas adicionais, como rate limiting, cookies `httpOnly`, recuperação de senha e testes automatizados.
 
-## Solução de problemas no Windows
+## Minha contribuição e aprendizados
 
-### Tailwind sem estilização
+O projeto pratica integração entre interface, autenticação e persistência, com rotas protegidas e gestão de registros. A origem das aulas de referência é indicada no portfólio; a documentação não atribui autoria exclusiva a bibliotecas ou bases de estudo. IA foi utilizada como apoio nas revisões do portfólio e desta documentação.
 
-O PostCSS deve permanecer neste caminho:
-
-```text
-Front-end/postcss.config.cjs
-```
-
-Se o Vite mantiver um cache antigo:
-
-```bash
-cd Front-end
-rmdir /s /q node_modules\.vite
-npm run dev -- --force
-```
-
-### CSS antigo no Brave
-
-Desative o Brave Shields para:
-
-```text
-localhost:5173
-```
-
-Ou atualize com:
-
-```text
-Ctrl + F5
-```
-
-### Prisma não encontra `DATABASE_URL`
-
-Confirme que o arquivo existe em:
-
-```text
-Backend/.env
-```
-
-Depois execute novamente:
-
-```bash
-npm run prisma:generate
-npm run prisma:push
-```
-
-## Melhorias futuras
+## Próximos passos
 
 - Controle de acesso por perfil
 - Recuperação de senha
@@ -348,13 +310,14 @@ npm run prisma:push
 - Autenticação por cookies `httpOnly`
 - Rate limiting no back-end
 
-## Autor
-
-Desenvolvido por **Cauã Rodolpho**.
-
-- [GitHub](https://github.com/CauaRodolpho)
-- [LinkedIn](https://www.linkedin.com/in/cau%C3%A3-rodolpho/)
-
 ## Licença
 
 Este projeto utiliza a licença ISC.
+
+## Autor e uso
+
+**Cauã Rodolpho** · Desenvolvedor Front-End
+
+[GitHub](https://github.com/CauaRodolpho) · [LinkedIn](https://www.linkedin.com/in/cau%C3%A3-rodolpho/) · [Portfólio](https://portifolio-caua-rodolpho-hazel.vercel.app/) · [E-mail](mailto:cauarodolpho@gmail.com)
+
+Consulte os arquivos de licença e os créditos deste repositório antes de reutilizar código, imagens ou dados. A publicação de uma demonstração não concede direitos sobre materiais de terceiros.
