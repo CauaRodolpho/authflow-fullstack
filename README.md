@@ -314,6 +314,20 @@ O projeto pratica integração entre interface, autenticação e persistência, 
 
 Este projeto utiliza a licença ISC.
 
+## Capturas complementares
+
+### Notebook
+
+![Notebook](https://raw.githubusercontent.com/CauaRodolpho/Portifolio-Caua-Rodolpho/main/public/projects/4k/authflow-notebook.webp)
+
+### Celular
+
+![Celular](https://raw.githubusercontent.com/CauaRodolpho/Portifolio-Caua-Rodolpho/main/public/projects/4k/authflow-phone.webp)
+
+### Tablet
+
+![Tablet](https://raw.githubusercontent.com/CauaRodolpho/Portifolio-Caua-Rodolpho/main/public/projects/4k/authflow-tablet.webp)
+
 ## Autor e uso
 
 **Cauã Rodolpho** · Desenvolvedor Front-End
