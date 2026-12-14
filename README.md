@@ -4,7 +4,7 @@ Aplicação Full Stack de autenticação e gestão de usuários fictícios, com 
 
 **Estado:** demonstração educacional publicada.
 
-[**Demonstração**](https://authflow-web-pink.vercel.app/) · [Portfólio](https://portifolio-caua-rodolpho-hazel.vercel.app/)
+[**Aplicação na Vercel**](https://authflow-web-pink.vercel.app/) · [Roadmap](ROADMAP.md) · [Padrão do README](docs/README_GUIDE.md) · [Portfólio](https://portifolio-caua-rodolpho-hazel.vercel.app/)
 
 ![Apresentação de AuthFlow em dispositivos](https://raw.githubusercontent.com/CauaRodolpho/Portifolio-Caua-Rodolpho/main/public/projects/4k/authflow-devices.webp)
 
@@ -180,16 +180,16 @@ Endereços locais:
 
 ## Comandos
 
-| Comando | Função |
-| --- | --- |
-| `npm run dev` | Inicia front-end e back-end |
-| `npm run dev:frontend` | Inicia somente o front-end |
-| `npm run dev:backend` | Inicia somente o back-end |
-| `npm run build` | Gera o build do front-end |
-| `npm run lint` | Executa a análise do front-end |
-| `npm run prisma:generate` | Gera o Prisma Client |
-| `npm run prisma:push` | Sincroniza o schema com o banco |
-| `npm run prisma:studio` | Abre o Prisma Studio |
+| Comando                   | Função                          |
+| ------------------------- | ------------------------------- |
+| `npm run dev`             | Inicia front-end e back-end     |
+| `npm run dev:frontend`    | Inicia somente o front-end      |
+| `npm run dev:backend`     | Inicia somente o back-end       |
+| `npm run build`           | Gera o build do front-end       |
+| `npm run lint`            | Executa a análise do front-end  |
+| `npm run prisma:generate` | Gera o Prisma Client            |
+| `npm run prisma:push`     | Sincroniza o schema com o banco |
+| `npm run prisma:studio`   | Abre o Prisma Studio            |
 
 ## Organização do código
 
@@ -254,29 +254,29 @@ O acesso demonstrativo gera uma sessão temporária e não cria um registro em `
 
 ### Autenticação
 
-| Método | Rota | Função |
-| --- | --- | --- |
-| `POST` | `/auth/register` | Cria uma conta |
-| `POST` | `/auth/login` | Autentica uma conta |
-| `POST` | `/auth/demo` | Gera uma sessão demonstrativa |
+| Método | Rota             | Função                        |
+| ------ | ---------------- | ----------------------------- |
+| `POST` | `/auth/register` | Cria uma conta                |
+| `POST` | `/auth/login`    | Autentica uma conta           |
+| `POST` | `/auth/demo`     | Gera uma sessão demonstrativa |
 
 ### Usuários
 
 As rotas abaixo exigem um token JWT:
 
-| Método | Rota | Função |
-| --- | --- | --- |
-| `POST` | `/usuarios` | Cadastra um usuário |
-| `GET` | `/usuarios` | Lista ou pesquisa usuários |
-| `GET` | `/usuarios/:id` | Busca um usuário |
-| `PUT` | `/usuarios/:id` | Atualiza um usuário |
-| `DELETE` | `/usuarios/:id` | Exclui um usuário |
+| Método   | Rota            | Função                     |
+| -------- | --------------- | -------------------------- |
+| `POST`   | `/usuarios`     | Cadastra um usuário        |
+| `GET`    | `/usuarios`     | Lista ou pesquisa usuários |
+| `GET`    | `/usuarios/:id` | Busca um usuário           |
+| `PUT`    | `/usuarios/:id` | Atualiza um usuário        |
+| `DELETE` | `/usuarios/:id` | Exclui um usuário          |
 
 ### Sistema
 
-| Método | Rota | Função |
-| --- | --- | --- |
-| `GET` | `/health` | Verifica o funcionamento da API |
+| Método | Rota      | Função                          |
+| ------ | --------- | ------------------------------- |
+| `GET`  | `/health` | Verifica o funcionamento da API |
 
 ## Validação e limites
 
@@ -296,19 +296,19 @@ Os scripts disponíveis incluem build e lint do front-end. Não há comando de t
 
 Este projeto apresenta fundamentos de segurança para fins educacionais. Antes de utilizá-lo em produção, seriam necessárias medidas adicionais, como rate limiting, cookies `httpOnly`, recuperação de senha e testes automatizados.
 
+## Revisão e evolução
+
+A revisão exploratória de 14/12/2026 verificou somente os fluxos descritos no [relatório](https://github.com/CauaRodolpho/Portifolio-Caua-Rodolpho/blob/main/docs/REVIEW-2026-12-14.md). O plano está em [ROADMAP.md](ROADMAP.md). Esta atualização documental não corrige as funcionalidades nem repete uma homologação completa. Mobile físico e integrações reais exigem evidência específica.
+
 ## Minha contribuição e aprendizados
 
 O projeto pratica integração entre interface, autenticação e persistência, com rotas protegidas e gestão de registros. A origem das aulas de referência é indicada no portfólio; a documentação não atribui autoria exclusiva a bibliotecas ou bases de estudo. IA foi utilizada como apoio nas revisões do portfólio e desta documentação.
 
 ## Próximos passos
 
-- Controle de acesso por perfil
-- Recuperação de senha
-- Histórico de acessos
-- Paginação de usuários
-- Testes automatizados
-- Autenticação por cookies `httpOnly`
-- Rate limiting no back-end
+Fazer a demonstração mostrar o CRUD imediatamente e comprovar o fluxo real sem misturar dados de visitantes.
+
+A implementação está organizada em [ROADMAP.md](ROADMAP.md), com prioridades, dependências e critérios de aceite. Os itens permanecem pendentes até implementação e validação.
 
 ## Licença
 
