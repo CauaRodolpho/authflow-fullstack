@@ -14,7 +14,8 @@
     "prisma:push": "npm run prisma:push --prefix Backend",
     "prisma:studio": "npm run prisma:studio --prefix Backend",
     "test": "npm --prefix Backend test && node --experimental-strip-types --test Front-end/tests/*.test.ts",
-    "test:design": "node --test scripts/design-system.test.mjs"
+    "test:design": "node --test scripts/design-system.test.mjs",
+    "test:integration": "npm --prefix Backend run test:integration"
   },
   "devDependencies": {
     "concurrently": "^9.2.1"

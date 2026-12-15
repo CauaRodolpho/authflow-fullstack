@@ -1,7 +1,13 @@
 import { Prisma } from "@prisma/client";
 import { ZodError } from "zod";
+import { isDatabaseUnavailable } from '../lib/database-status.js';
 
 export function errorHandler(error, _request, response, _next) {
+  if (isDatabaseUnavailable(error)) {
+    console.error('database-unavailable', { code: error.code ?? error.errorCode ?? 'connection' });
+    response.set('Retry-After', '30');
+    return response.status(503).json({ code: 'DATABASE_UNAVAILABLE', error: 'Serviço temporariamente indisponível. Tente novamente em instantes.' });
+  }
   if (error instanceof ZodError) {
     return response.status(400).json({
       error: "Dados invalidos",

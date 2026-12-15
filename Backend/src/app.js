@@ -4,6 +4,8 @@ import usersRouter from "./routes/users.routes.js";
 import authRouter from "./routes/auth.routes.js";
 import { requireAuth } from "./middlewares/auth.js";
 import { errorHandler } from "./middlewares/error-handler.js";
+import prisma from './lib/prisma.js';
+import { checkDatabase } from './lib/database-status.js';
 
 const app = express();
 const allowedOrigins = (process.env.CORS_ORIGIN ?? "http://localhost:5173")
@@ -26,6 +28,13 @@ app.use(express.json({ limit: "10kb" }));
 
 app.get("/health", (_request, response) => {
   return response.status(200).json({ status: "ok", service: "authflow-api" });
+});
+
+app.get('/ready', async (_request, response) => {
+  response.set('Cache-Control', 'no-store');
+  const ready = await checkDatabase(prisma);
+  if (!ready) response.set('Retry-After', '30');
+  return response.status(ready ? 200 : 503).json({ status: ready ? 'ready' : 'unavailable', database: ready ? 'connected' : 'unavailable' });
 });
 
 app.use("/auth", authRouter);
