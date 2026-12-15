@@ -1,6 +1,6 @@
 # Roadmap — AuthFlow
 
-**Base:** revisão exploratória de 14/12/2026 e leitura do código atual. **Estado:** planejado; documentação não equivale à implementação.
+**Base:** revisão exploratória de 14/12/2026 e leitura do código atual. **Estado:** parcialmente implementado; aceite integral ainda depende de homologação.
 
 [Aplicação na Vercel](https://authflow-web-pink.vercel.app/) · [README](README.md) · [Padrão de documentação](docs/README_GUIDE.md) · [Revisão de origem](https://github.com/CauaRodolpho/Portifolio-Caua-Rodolpho/blob/main/docs/REVIEW-2026-12-14.md)
 
@@ -78,3 +78,13 @@ Não há prazo fechado nem tarefas de aplicativo concluídas por esta atualizaç
 `npm run lint` e `npm run build`. A raiz não tem script de teste automatizado; introduzir testes da API e do CRUD com banco de teste na fase de validação.
 
 Os comandos foram conferidos nos manifests. Esta rodada documental não executou novamente builds e suítes de todas as aplicações.
+
+## Execução de 14/12/2026
+
+Demo fictícia por sessão em sessionStorage, bloqueada nas rotas de banco; CRUD real filtrado por ownerId; português e foco/Escape no modal.
+
+8 testes com Prisma simulado, lint, TypeScript e build. Browser local: cadastrar/editar/buscar e cancelar exclusão com retorno do foco.
+
+MongoDB real de homologação pendente. Registros legados sem ownerId não são apagados nem atribuídos; ficam ocultos até revisão administrativa. Índice global de e-mail permanece. Logout local não revoga token copiado.
+
+Os itens sem aceite integral permanecem abertos. Evidências em `docs/IMPLEMENTATION-2026-12-14.md`.

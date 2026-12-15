@@ -22,16 +22,16 @@ export default function App() {
   const [authNotice, setAuthNotice] = useState('')
 
   useEffect(() => {
-    const expired = () => { setSession(null); setAuthNotice('Sua sessao expirou. Entre novamente para continuar.') }
+    const expired = () => { setSession(null); setAuthNotice('Sua sessão expirou. Entre novamente para continuar.') }
     window.addEventListener('authflow:expired', expired)
     return () => window.removeEventListener('authflow:expired', expired)
   }, [])
 
   function logout() {
-    localStorage.removeItem('authflow_token'); localStorage.removeItem('authflow_user'); setSession(null); setAuthNotice('Sessao encerrada com seguranca.')
+    localStorage.removeItem('authflow_token'); localStorage.removeItem('authflow_user'); setSession(null); setAuthNotice('Sessão encerrada com segurança.')
   }
 
-  if (session) return <Dashboard accountName={session.name} onLogout={logout} />
+  if (session) return <Dashboard accountName={session.name} isDemo={session.id?.startsWith('demo:') ?? false} onLogout={logout} />
 
   function moveGrid(event: MouseEvent<HTMLElement>) {
     const rect = event.currentTarget.getBoundingClientRect()
@@ -46,7 +46,7 @@ export default function App() {
     <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65, ease: 'easeOut' }} className="relative w-full max-w-5xl">
       <Card className="relative grid min-h-[650px] overflow-hidden border-cyan-200/15 bg-panel/80 backdrop-blur-xl lg:grid-cols-[1.05fr_.95fr]">
         <Spotlight size={340} />
-        <section className="relative hidden overflow-hidden border-r border-white/10 lg:block" aria-label="Cena virtual interativa"><div className="absolute inset-x-0 top-0 z-10 p-9"><p className="text-xs font-medium uppercase tracking-[.25em] text-cyan-300">Virtual Access Layer</p><h2 className="mt-3 max-w-sm text-4xl font-semibold leading-tight">Sua identidade.<br /><span className="bg-gradient-to-r from-blue-300 to-cyan-200 bg-clip-text text-transparent">Seu proximo nivel.</span></h2><p className="mt-4 max-w-sm text-sm leading-6 text-slate-400">Uma passagem segura para experiencias digitais, criada com uma interface holografica limpa e imersiva.</p></div><div className="absolute inset-0 top-28"><SplineScene scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode" className="h-full w-full" /></div><div className="pointer-events-none absolute bottom-7 left-8 flex items-center gap-2 text-[10px] uppercase tracking-[.22em] text-cyan-200/60"><span className="size-1.5 animate-pulse rounded-full bg-cyan-300" />3D neural interface online</div></section>
+        <section className="relative hidden overflow-hidden border-r border-white/10 lg:block" aria-label="Cena virtual interativa"><div className="absolute inset-x-0 top-0 z-10 p-9"><p className="text-xs font-medium uppercase tracking-[.25em] text-cyan-300">Virtual Access Layer</p><h2 className="mt-3 max-w-sm text-4xl font-semibold leading-tight">Sua identidade.<br /><span className="bg-gradient-to-r from-blue-300 to-cyan-200 bg-clip-text text-transparent">Seu próximo nível.</span></h2><p className="mt-4 max-w-sm text-sm leading-6 text-slate-400">Uma passagem segura para experiências digitais, criada com uma interface holográfica limpa e imersiva.</p></div><div className="absolute inset-0 top-28"><SplineScene scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode" className="h-full w-full" /></div><div className="pointer-events-none absolute bottom-7 left-8 flex items-center gap-2 text-[10px] uppercase tracking-[.22em] text-cyan-200/60"><span className="size-1.5 animate-pulse rounded-full bg-cyan-300" />3D neural interface online</div></section>
         <section className="relative flex items-center justify-center"><div className="pointer-events-none absolute left-1/2 top-6 h-px w-28 -translate-x-1/2 bg-gradient-to-r from-transparent via-cyan-300/50 to-transparent lg:hidden" /><AuthSwitch notice={authNotice} onAuthenticated={result => { setSession(result.user); setAuthNotice('') }} /></section>
       </Card>
     </motion.div>

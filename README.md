@@ -248,7 +248,7 @@ Armazena os usuários fictícios cadastrados no painel:
 - Data de criação
 - Data de atualização
 
-O acesso demonstrativo gera uma sessão temporária e não cria um registro em `Account`.
+O acesso demonstrativo gera uma sessão temporária exclusiva e não cria um registro em `Account`. O CRUD demonstrativo usa exemplos fictícios em `sessionStorage`; não consulta nem altera a coleção MongoDB. Uma nova entrada gera outra demonstração.
 
 ## Endpoints
 
@@ -262,7 +262,7 @@ O acesso demonstrativo gera uma sessão temporária e não cria um registro em `
 
 ### Usuários
 
-As rotas abaixo exigem um token JWT:
+As rotas abaixo exigem um token JWT de conta real e filtram os registros por `ownerId`. Tokens demonstrativos são rejeitados na API. Registros antigos sem proprietário ficam inacessíveis; não são apagados nem atribuídos automaticamente a alguém.
 
 | Método   | Rota            | Função                     |
 | -------- | --------------- | -------------------------- |
@@ -280,7 +280,7 @@ As rotas abaixo exigem um token JWT:
 
 ## Validação e limites
 
-Os scripts disponíveis incluem build e lint do front-end. Não há comando de testes automatizados na raiz consultada. Nesta revisão de documentação os aplicativos não foram executados: os comandos foram conferidos nos manifests, sem alegação de novos testes de interface.
+`npm test` executa testes HTTP de autorização com Prisma simulado e testes do CRUD demonstrativo local. A suíte cobre acesso cruzado, token expirado, validação e isolamento entre demos. Não usa o MongoDB de produção e não substitui homologação com banco de teste. `npm run build` e `npm run lint` verificam o frontend.
 
 ## Segurança e limitações
 
@@ -294,7 +294,7 @@ Os scripts disponíveis incluem build e lint do front-end. Não há comando de t
 - Arquivos `.env` ignorados pelo Git
 - Cabeçalho `x-powered-by` desabilitado
 
-Este projeto apresenta fundamentos de segurança para fins educacionais. Antes de utilizá-lo em produção, seriam necessárias medidas adicionais, como rate limiting, cookies `httpOnly`, recuperação de senha e testes automatizados.
+Este projeto apresenta fundamentos de segurança para fins educacionais. Antes de utilizá-lo em produção, seriam necessárias medidas adicionais, como rate limiting, cookies `httpOnly`, revogação de sessão no servidor, recuperação de senha e testes com banco de homologação. O logout remove o token do navegador; um token copiado continua válido até expirar (duas horas). O índice único de e-mail legado da coleção de registros ainda é global.
 
 ## Minha contribuição e aprendizados
 
@@ -302,7 +302,7 @@ O projeto pratica integração entre interface, autenticação e persistência, 
 
 ## Próximos passos
 
-Fazer a demonstração mostrar o CRUD imediatamente e comprovar o fluxo real sem misturar dados de visitantes.
+Homologar o CRUD com MongoDB separado e ampliar as proteções de operação antes de uso real.
 
 ## Licença
 

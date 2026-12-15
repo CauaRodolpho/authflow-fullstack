@@ -1,6 +1,7 @@
 import { Router } from "express";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import { randomUUID } from 'node:crypto';
 import prisma from "../lib/prisma.js";
 import { loginSchema, registerSchema } from "../schemas/auth.schema.js";
 
@@ -25,8 +26,8 @@ function publicUser(user) {
   return { id: user.id, name: user.name, email: user.email, age: user.age };
 }
 
-function createToken(user) {
-  return jwt.sign({ sub: user.id, email: user.email }, getJwtSecret(), {
+function createToken(user, claims = {}) {
+  return jwt.sign({ sub: user.id, email: user.email, ...claims }, getJwtSecret(), {
     expiresIn: "2h",
   });
 }
@@ -62,8 +63,8 @@ authRouter.post("/login", async (request, response) => {
 });
 
 authRouter.post("/demo", (_request, response) => {
-  const demoUser = { id: "demo-access", name: "Visitante Demo", email: "demo@authflow.dev", age: null };
-  return response.json({ user: demoUser, token: createToken(demoUser) });
+  const demoUser = { id: `demo:${randomUUID()}`, name: "Visitante Demo", email: "demo@example.com", age: null };
+  return response.json({ user: demoUser, token: createToken(demoUser, { demo: true }) });
 });
 
 export default authRouter;
