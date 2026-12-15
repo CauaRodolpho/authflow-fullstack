@@ -1,9 +1,10 @@
 import axios, { AxiosError } from 'axios'
 import { demoStore } from './demo-store'
+import { shouldEndSession } from './session-policy'
 const api = axios.create({ baseURL: import.meta.env.VITE_API_URL ?? 'http://localhost:3000', timeout: 10000 })
 api.interceptors.request.use(config => {
   const token = localStorage.getItem('authflow_token')
-  if (token) config.headers.Authorization = `Bearer ${token}`
+  if (token && !config.url?.startsWith('/auth/')) config.headers.Authorization = `Bearer ${token}`
   if (token && config.url?.startsWith('/usuarios')) {
     let claims: { sub?: string; demo?: boolean; exp?: number } = {}
     try { claims = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))) } catch { /* The real API validates malformed tokens. */ }
@@ -26,7 +27,7 @@ api.interceptors.request.use(config => {
   return config
 })
 api.interceptors.response.use(response => response, error => {
-  if (error.response?.status === 401 && localStorage.getItem('authflow_token')) {
+  if (shouldEndSession(error.response?.status, error.config?.url ?? '', error.config?.headers?.Authorization, localStorage.getItem('authflow_token'))) {
     localStorage.removeItem('authflow_token')
     localStorage.removeItem('authflow_user')
     window.dispatchEvent(new CustomEvent('authflow:expired'))

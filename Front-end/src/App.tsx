@@ -6,6 +6,7 @@ import { Spotlight } from '@/components/ui/spotlight'
 import Dashboard from '@/components/dashboard'
 import type { AuthResult } from '@/components/ui/auth-switch'
 import { useEffect, useState, type MouseEvent } from 'react'
+import { canRestoreSession } from '@/service/session-policy'
 
 export default function App() {
   const pointerX = useMotionValue(0)
@@ -17,12 +18,17 @@ export default function App() {
   const savedUser = localStorage.getItem('authflow_user')
   const [session, setSession] = useState<AuthResult['user'] | null>(() => {
     if (!localStorage.getItem('authflow_token') || !savedUser) return null
-    try { return JSON.parse(savedUser) } catch { return null }
+    try {
+      const user = JSON.parse(savedUser)
+      if (canRestoreSession(localStorage.getItem('authflow_token')!, user)) return user
+    } catch { /* Discard an obsolete or malformed saved session. */ }
+    localStorage.removeItem('authflow_token'); localStorage.removeItem('authflow_user')
+    return null
   })
   const [authNotice, setAuthNotice] = useState('')
 
   useEffect(() => {
-    const expired = () => { setSession(null); setAuthNotice('Sua sessão expirou. Entre novamente para continuar.') }
+    const expired = () => { setSession(null); setAuthNotice('Seu acesso não é mais válido. Entre novamente para continuar.') }
     window.addEventListener('authflow:expired', expired)
     return () => window.removeEventListener('authflow:expired', expired)
   }, [])
