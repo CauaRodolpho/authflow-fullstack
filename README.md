@@ -4,7 +4,7 @@ Aplicação Full Stack de autenticação e gestão de usuários fictícios, com 
 
 **Estado:** demonstração educacional publicada.
 
-[**Aplicação na Vercel**](https://authflow-web-pink.vercel.app/) · [Roadmap](ROADMAP.md) · [Padrão do README](docs/README_GUIDE.md) · [Portfólio](https://portifolio-caua-rodolpho-hazel.vercel.app/)
+[**Aplicação na Vercel**](https://authflow-web-pink.vercel.app/) · [Portfólio](https://portifolio-caua-rodolpho-hazel.vercel.app/)
 
 ![Apresentação de AuthFlow em dispositivos](https://raw.githubusercontent.com/CauaRodolpho/Portifolio-Caua-Rodolpho/main/public/projects/4k/authflow-devices.webp)
 
@@ -296,10 +296,6 @@ Os scripts disponíveis incluem build e lint do front-end. Não há comando de t
 
 Este projeto apresenta fundamentos de segurança para fins educacionais. Antes de utilizá-lo em produção, seriam necessárias medidas adicionais, como rate limiting, cookies `httpOnly`, recuperação de senha e testes automatizados.
 
-## Revisão e evolução
-
-A revisão exploratória de 14/12/2026 verificou somente os fluxos descritos no [relatório](https://github.com/CauaRodolpho/Portifolio-Caua-Rodolpho/blob/main/docs/REVIEW-2026-12-14.md). O plano está em [ROADMAP.md](ROADMAP.md). Esta atualização documental não corrige as funcionalidades nem repete uma homologação completa. Mobile físico e integrações reais exigem evidência específica.
-
 ## Minha contribuição e aprendizados
 
 O projeto pratica integração entre interface, autenticação e persistência, com rotas protegidas e gestão de registros. A origem das aulas de referência é indicada no portfólio; a documentação não atribui autoria exclusiva a bibliotecas ou bases de estudo. IA foi utilizada como apoio nas revisões do portfólio e desta documentação.
@@ -307,8 +303,6 @@ O projeto pratica integração entre interface, autenticação e persistência, 
 ## Próximos passos
 
 Fazer a demonstração mostrar o CRUD imediatamente e comprovar o fluxo real sem misturar dados de visitantes.
-
-A implementação está organizada em [ROADMAP.md](ROADMAP.md), com prioridades, dependências e critérios de aceite. Os itens permanecem pendentes até implementação e validação.
 
 ## Licença
 
