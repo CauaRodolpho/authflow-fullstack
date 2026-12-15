@@ -59,6 +59,10 @@ Depois do acesso, o usuário encontra um painel para cadastrar, pesquisar, edita
 - Suporte a `prefers-reduced-motion`
 - Ícones com Lucide React
 
+## Melhorias planejadas
+
+Os [próximos passos do projeto](docs/ROADMAP.md) priorizam segurança das sessões, proteção contra abuso e evolução da experiência. O documento distingue a base atual dos recursos planejados.
+
 ## Tecnologias e decisões
 
 ### Front-end
