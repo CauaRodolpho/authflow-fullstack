@@ -1,0 +1,21 @@
+/* Project palette primitives. Theme and component roles reference this source. */
+:root {
+  --ds-brand-violet-rgb: 139 92 246;
+  --ds-brand-sky-rgb: 56 189 248;
+  --ds-brand-cyan-rgb: 86 204 242;
+  --ds-brand-blue-rgb: 47 128 237;
+  --ds-panel-rgb: 8 20 38;
+  --ds-canvas-rgb: 5 9 20;
+  --ds-canvas: #050914;
+  --ds-panel: #081426;
+  --ds-dialog: #091426;
+  --ds-brand-blue: #2f80ed;
+  --ds-brand-cyan: #56ccf2;
+  --ds-brand-sky: #38bdf8;
+  --ds-brand-violet: #8b5cf6;
+  --ds-tone-001: rgba(56,189,248,.035);
+  --ds-tone-002: rgba(86,204,242,.18);
+  --ds-inset-shadow-2: 0 0 24px rgba(56,189,248,.2);
+  --ds-inset-shadow-3: 0 0 28px rgba(56,189,248,.2);
+  --ds-tone-003: rgba(56, 189, 248, 0.13);
+}
