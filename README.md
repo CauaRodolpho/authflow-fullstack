@@ -14,54 +14,15 @@ Explora o fluxo entre conta de acesso, sessão e painel CRUD. A demonstração d
 
 ## Demonstração
 
-[Acessar o AuthFlow na Vercel](https://authflow-web-pink.vercel.app/)
-
-A aplicação oferece duas formas de acesso:
-
-- **Criar conta:** registra uma conta com senha protegida.
-- **Acessar demonstração:** abre uma sessão temporária sem necessidade de cadastro.
-
-Depois do acesso, o usuário encontra um painel para cadastrar, pesquisar, editar e excluir registros fictícios.
+1. Escolha **Acessar demonstração** para abrir uma sessão temporária sem cadastro.
+2. Cadastre um usuário fictício e pesquise pelo nome.
+3. Edite a idade e confira a mudança na média do painel. Exclua o registro para encerrar o teste.
 
 ## Funcionalidades
 
-### Autenticação
-
-- Criação de conta
-- Login com e-mail e senha
-- Acesso demonstrativo sem cadastro
-- Senhas protegidas com `bcrypt`
-- Autenticação utilizando JWT
-- Sessão com duração de 2 horas
-- Encerramento automático de sessão expirada
-- Logout seguro
-- Mensagens de erro e sucesso
-
-### Gerenciamento de usuários
-
-- Cadastro de usuários
-- Listagem dos registros
-- Pesquisa por nome, e-mail ou idade
-- Edição de informações
-- Exclusão com confirmação personalizada
-- Validação dos dados no front-end e no back-end
-- Indicadores com total de usuários e média de idade
-- Estados de carregamento e lista vazia
-
-### Interface
-
-- Design cyber inspirado em ambientes virtuais
-- Cena 3D interativa com Spline
-- Grade de fundo com interação suave pelo mouse
-- Animações com Framer Motion
-- Layout responsivo
-- Interface adaptada para dispositivos móveis
-- Suporte a `prefers-reduced-motion`
-- Ícones com Lucide React
-
-## Melhorias planejadas
-
-Os [próximos passos do projeto](docs/ROADMAP.md) priorizam segurança das sessões, proteção contra abuso e evolução da experiência. O documento distingue a base atual dos recursos planejados.
+- **Acesso** — criação de conta, login por e-mail e senha, sessão de duas horas e logout.
+- **Gestão de usuários** — cadastro, busca por nome, e-mail ou idade, edição e exclusão com confirmação.
+- **Interface** — cena 3D interativa, suporte a movimento reduzido e estados de carregamento e lista vazia.
 
 ## Tecnologias e decisões
 
@@ -95,12 +56,6 @@ flowchart LR
     B -->|Prisma ORM| C[(MongoDB)]
     B --> D[JWT]
     B --> E[bcrypt]
-```
-
-O navegador nunca acessa o banco diretamente:
-
-```text
-Front-end → API Express → Prisma → MongoDB
 ```
 
 ## Executar localmente
@@ -195,7 +150,9 @@ Endereços locais:
 | `npm run prisma:push`     | Sincroniza o schema com o banco |
 | `npm run prisma:studio`   | Abre o Prisma Studio            |
 
-## Organização do código
+<details><summary>Estrutura do código, modelos e rotas da API</summary>
+
+### Organização do código
 
 ```text
 authflow-fullstack/
@@ -282,11 +239,13 @@ As rotas abaixo exigem um token JWT de conta real e filtram os registros por `ow
 | ------ | --------- | ------------------------------- |
 | `GET`  | `/health` | Verifica o funcionamento da API |
 
+</details>
+
 ## Validação e limites
 
 `npm test` executa testes HTTP de autorização com Prisma simulado e testes do CRUD demonstrativo local. A suíte cobre acesso cruzado, token expirado, validação e isolamento entre demos. Não usa o MongoDB de produção e não substitui homologação com banco de teste. `npm run build` e `npm run lint` verificam o frontend.
 
-## Segurança e limitações
+### Segurança
 
 - Senhas armazenadas somente como hash bcrypt
 - Tokens JWT assinados no back-end
@@ -306,13 +265,13 @@ O projeto pratica integração entre interface, autenticação e persistência, 
 
 ## Próximos passos
 
-Homologar o CRUD com MongoDB separado e ampliar as proteções de operação antes de uso real.
+A próxima etapa é validar o cadastro, a edição e a exclusão em um MongoDB de teste isolado. O [plano de evolução](docs/ROADMAP.md) detalha as prioridades para sessões e proteção contra abuso.
 
 ## Licença
 
 Este projeto utiliza a licença ISC.
 
-## Capturas complementares
+## Galeria
 
 ### Notebook
 
@@ -326,10 +285,10 @@ Este projeto utiliza a licença ISC.
 
 ![Tablet](https://raw.githubusercontent.com/CauaRodolpho/Portifolio-Caua-Rodolpho/main/public/projects/4k/authflow-tablet.webp)
 
-## Autor e uso
+## Autor e contato
 
 **Cauã Rodolpho** · Desenvolvedor Front-End
 
-[GitHub](https://github.com/CauaRodolpho) · [LinkedIn](https://www.linkedin.com/in/cau%C3%A3-rodolpho/) · [Portfólio](https://portifolio-caua-rodolpho-hazel.vercel.app/) · [E-mail](mailto:cauarodolpho@gmail.com)
+[GitHub](https://github.com/CauaRodolpho) · [LinkedIn](https://www.linkedin.com/in/cau%C3%A3-rodolpho/) · [E-mail](mailto:cauarodolpho@gmail.com)
 
 Consulte os arquivos de licença e os créditos deste repositório antes de reutilizar código, imagens ou dados. A publicação de uma demonstração não concede direitos sobre materiais de terceiros.
